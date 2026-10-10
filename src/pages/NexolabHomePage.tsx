@@ -28,6 +28,7 @@ import {
   Activity
 } from 'lucide-react'
 import NexolabStudioHero from './NexolabStudioHero'
+import InteractiveProjectGenerator from '../components/InteractiveProjectGenerator'
 
 const ACCENT_COLOR = '#5E0ED7'
 
@@ -309,6 +310,21 @@ export default function NexolabHomePage() {
     brief: '',
   })
 
+  const handleSelectGeneratedProject = (spec: {
+    productType: string
+    industry: string
+    timeline: string
+    techStack: string[]
+    summary: string
+  }) => {
+    setFormData((prev) => ({
+      ...prev,
+      projectType: spec.productType,
+      brief: `Generated Spec via Interactive Lab:\n- Product: ${spec.productType}\n- Domain: ${spec.industry}\n- Timeline: ${spec.timeline}\n- Stack: ${spec.techStack.join(', ')}\n\nLooking to build and launch this with Nexolab Studio.`,
+    }))
+    setIsProjectFormOpen(true)
+  }
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setFormSent(true)
@@ -358,6 +374,9 @@ export default function NexolabHomePage() {
           </div>
         </div>
       </section>
+
+      {/* ---------------- 2.5 INTERACTIVE SPEC GENERATOR (Option 2) ---------------- */}
+      <InteractiveProjectGenerator onSelectProject={handleSelectGeneratedProject} />
 
       {/* ---------------- 3. SELECTED WORK (Primary 4 Showcase) ---------------- */}
       <section id="work" className="py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
