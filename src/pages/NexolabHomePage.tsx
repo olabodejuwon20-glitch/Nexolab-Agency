@@ -469,6 +469,13 @@ export default function NexolabHomePage() {
             <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight uppercase text-black">
               Platforms, Tools &amp; Web Applications
             </h3>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-black/70">
+              We built{' '}
+              <a href="https://www.gobase.online/" className="font-semibold text-[#5E0ED7] underline underline-offset-4">
+                GoBase
+              </a>{' '}
+              so teams can publish content, review enquiries and manage products on their existing websites.
+            </p>
           </div>
           <span className="text-xs font-semibold tracking-widest uppercase text-black/60 mt-2 md:mt-0">
             6 Specialized Deployments
